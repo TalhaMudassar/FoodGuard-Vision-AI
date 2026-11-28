@@ -1,0 +1,1124 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>FoodGuard Punjab — Complete System Specification, Architecture & Database ERD</title>
+<!--[if gte mso 9]>
+<xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+  <w:DoNotOptimizeForBrowser/>
+ </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: 8.5in 11in;
+    margin: 1.0in 1.0in 1.0in 1.0in;
+    mso-header-margin: 0.5in;
+    mso-footer-margin: 0.5in;
+    mso-paper-source: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background-color: #ffffff;
+  }
+  h1 {
+    font-family: 'Segoe UI Semibold', 'Outfit', Calibri, sans-serif;
+    font-size: 24pt;
+    color: #065f46;
+    border-bottom: 2.5pt solid #10b981;
+    padding-bottom: 8pt;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-family: 'Segoe UI Semibold', 'Outfit', Calibri, sans-serif;
+    font-size: 16pt;
+    color: #0f172a;
+    border-bottom: 1pt solid #cbd5e1;
+    padding-bottom: 5pt;
+    margin-top: 20pt;
+    margin-bottom: 10pt;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-family: 'Segoe UI Semibold', Calibri, sans-serif;
+    font-size: 13pt;
+    color: #1e3a8a;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-family: 'Segoe UI Semibold', Calibri, sans-serif;
+    font-size: 11.5pt;
+    color: #334155;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+  }
+  p {
+    margin-top: 0pt;
+    margin-bottom: 8pt;
+    text-align: justify;
+  }
+  ul, ol {
+    margin-top: 0pt;
+    margin-bottom: 10pt;
+    padding-left: 20pt;
+  }
+  li {
+    margin-bottom: 4pt;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 10pt;
+    margin-bottom: 14pt;
+    font-size: 9.5pt;
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+  }
+  th {
+    background-color: #047857;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: left;
+    padding: 7pt 9pt;
+    border: 1pt solid #047857;
+  }
+  td {
+    padding: 6pt 9pt;
+    border: 1pt solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .table-erd th {
+    background-color: #1e3a8a;
+    border: 1pt solid #1e3a8a;
+  }
+  .table-security th {
+    background-color: #7c2d12;
+    border: 1pt solid #7c2d12;
+  }
+  .callout {
+    background-color: #f0fdf4;
+    border-left: 4.5pt solid #10b981;
+    padding: 10pt 14pt;
+    margin: 12pt 0pt;
+  }
+  .callout-info {
+    background-color: #eff6ff;
+    border-left: 4.5pt solid #3b82f6;
+    padding: 10pt 14pt;
+    margin: 12pt 0pt;
+  }
+  .callout-warn {
+    background-color: #fffbeb;
+    border-left: 4.5pt solid #f59e0b;
+    padding: 10pt 14pt;
+    margin: 12pt 0pt;
+  }
+  code, pre {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 9pt;
+    background-color: #f1f5f9;
+    border-radius: 3pt;
+  }
+  code {
+    padding: 1.5pt 3.5pt;
+    color: #0f172a;
+  }
+  pre {
+    padding: 10pt 12pt;
+    border: 1pt solid #e2e8f0;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin-bottom: 12pt;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2pt 6pt;
+    font-size: 8pt;
+    font-weight: bold;
+    border-radius: 3pt;
+  }
+  .badge-emerald { background-color: #d1fae5; color: #065f46; }
+  .badge-blue { background-color: #dbeafe; color: #1e40af; }
+  .badge-amber { background-color: #fef3c7; color: #92400e; }
+  .badge-purple { background-color: #f3e8ff; color: #6b21a8; }
+  .header-box {
+    background: #064e3b;
+    color: #ffffff;
+    padding: 24pt;
+    border-radius: 6pt;
+    margin-bottom: 24pt;
+    text-align: center;
+  }
+  .header-box h1 {
+    color: #ffffff;
+    border-bottom: none;
+    margin: 0;
+    padding: 0;
+    font-size: 26pt;
+  }
+  .header-box p {
+    color: #a7f3d0;
+    margin-top: 8pt;
+    margin-bottom: 0;
+    text-align: center;
+    font-size: 12pt;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+  <h1>FoodGuard Punjab</h1>
+  <p>Comprehensive System Specification, Architecture, and Database ERD</p>
+  <p style="font-size: 10pt; color: #6ee7b7; margin-top: 6pt;">Dual-Source Agricultural Commodity Price Intelligence Engine & User Portal</p>
+</div>
+
+<p><strong>Document Version:</strong> 2.0.0<br>
+<strong>Target Deployment:</strong> Production / Hybrid Cloud (FastAPI + Async MySQL)<br>
+<strong>System Author:</strong> Google Antigravity Engineering Architecture Team<br>
+<strong>Geographical Scope:</strong> Punjab Province, Pakistan (36 Administrative Districts, 140+ Tehsils, 31 Sahulat Bazaars)</p>
+
+<hr style="border: none; border-top: 1pt solid #cbd5e1; margin: 16pt 0;">
+
+<h2>1. Executive Summary & Project Purpose</h2>
+<p>
+The <strong>FoodGuard Punjab Agricultural Price Engine</strong> is an enterprise-grade commodity intelligence and price transparency platform developed specifically for Punjab, Pakistan. It aggregates, standardizes, benchmarks, and serves daily wholesale and retail pricing data for agricultural commodities from two primary governmental sources:
+</p>
+<ol>
+  <li><strong>AMIS (Agriculture Marketing Information Service Punjab - amis.pk):</strong> Wholesale mandi reporting covering 36 Punjab districts and 140+ administrative tehsils for 136 canonical agricultural commodities across Grains, Vegetables, and Fruits.</li>
+  <li><strong>PSBA (Punjab Sahulat Bazaars Authority - psba.gop.pk):</strong> Government-subsidized daily consumer commodity rates and open-market benchmark comparisons across 31 major cities in 5 product categories (Vegetables, Fruits, Grains, Meat & Eggs, Pulses).</li>
+</ol>
+<p>
+Additionally, FoodGuard incorporates an industrial-grade user management, authentication, and session engine equipped with local credentials (Bcrypt), JWT access tokens, database-backed refresh tokens, asynchronous SMTP verification, and Google OAuth 2.0 / OpenID Connect authentication.
+</p>
+
+<h2>2. End-to-End Technology Stack</h2>
+<table>
+  <tr>
+    <th style="width: 25%;">Layer / Component</th>
+    <th style="width: 35%;">Technology / Framework</th>
+    <th style="width: 40%;">Architectural Role & Description</th>
+  </tr>
+  <tr>
+    <td><strong>Core Backend</strong></td>
+    <td>FastAPI 0.142.2 (Python 3.12)</td>
+    <td>High-performance, async ASGI web framework with native dependency injection, OpenAPI documentation, and background tasks.</td>
+  </tr>
+  <tr>
+    <td><strong>Database Layer</strong></td>
+    <td>MySQL 8.0 + SQLAlchemy 2.0 + aiomysql</td>
+    <td>Async non-blocking connection pooling, fully parameterized ORM operations, declarative mappings, and transaction isolation.</td>
+  </tr>
+  <tr>
+    <td><strong>Database Migrations</strong></td>
+    <td>Alembic 1.20.0</td>
+    <td>Database versioning, programmatic schema migrations, and declarative metadata introspection.</td>
+  </tr>
+  <tr>
+    <td><strong>Local Authentication</strong></td>
+    <td>Passlib 1.7.4 (Bcrypt) + PyJWT / python-jose</td>
+    <td>Memory-hard cryptographic password hashing, short-lived signed JWT access tokens (HS256), and secure cookie distribution.</td>
+  </tr>
+  <tr>
+    <td><strong>OAuth 2.0 / OIDC</strong></td>
+    <td>Authlib 1.8.0 + Starlette SessionMiddleware</td>
+    <td>Google Identity Services integration with cryptographically signed state CSRF tokens and automatic email account linking.</td>
+  </tr>
+  <tr>
+    <td><strong>Scraping Engines</strong></td>
+    <td>HTTPX 0.28.1 + BeautifulSoup4 4.15.0</td>
+    <td>Asynchronous HTTP requests, connection pooling, polite random jitter delays, proxy readiness, and HTML/DOM extraction.</td>
+  </tr>
+  <tr>
+    <td><strong>Email Service</strong></td>
+    <td>aiosmtplib 5.1.3 + Mailtrap SMTP</td>
+    <td>Asynchronous dispatch of verification links and password reset tokens in background tasks without blocking web requests.</td>
+  </tr>
+  <tr>
+    <td><strong>Frontend UI</strong></td>
+    <td>Vanilla JS (ES6+) + Modern CSS3</td>
+    <td>Glassmorphism responsive interface, Outfit/Inter typography, live category filters, cascading tehsil selectors, and XSS sanitization.</td>
+  </tr>
+  <tr>
+    <td><strong>Task Scheduling</strong></td>
+    <td>Asyncio Lifespan Background Daemon</td>
+    <td>Daily cron-like daemon running at 08:00 and 10:00 PKT; strictly verifies database presence to prevent redundant scraping on boot.</td>
+  </tr>
+</table>
+
+<h2>3. Directory & Modular Code Architecture</h2>
+<p>The codebase adheres to the clean architecture pattern, isolating domain logic into discrete modules:</p>
+<pre>
+Foodguardwebsitescrapping/
+├── main.py                     # App factory, lifespan daemon, CORS & SecurityHeadersMiddleware
+├── requirements.txt            # Python dependencies specification
+├── alembic.ini                 # Alembic migration engine configuration
+├── alembic/
+│   ├── env.py                  # Async Alembic migration runner (imports Base.metadata)
+│   └── versions/               # Historical schema migration revisions
+├── app/
+│   ├── db/
+│   │   ├── base.py             # Declarative SQLAlchemy Base class
+│   │   ├── config.py           # Async engine, sessionmaker, and SessionDep dependency
+│   │   └── models.py           # Re-exported database entity models
+│   ├── account/
+│   │   ├── models.py           # User and RefreshToken database entities
+│   │   ├── schemas.py          # Pydantic request/response validation schemas
+│   │   ├── services.py         # User registration, authentication, token issuance, and password resets
+│   │   ├── routers.py          # Auth endpoints (/register, /login, /refresh, /password-reset)
+│   │   ├── deps.py             # get_current_user and require_admin RBAC dependencies
+│   │   ├── utils.py            # Bcrypt hashing, JWT encode/decode, and aiosmtplib mailer
+│   │   └── google_auth/
+│   │       ├── router.py       # Google OAuth endpoints (/login, /callback, /profile)
+│   │       ├── services.py     # Google user lookup, creation, and profile synchronization
+│   │       ├── deps.py         # Optional current user dependency for Google views
+│   │       └── utils.py        # Authlib OAuth client setup and claim validation
+│   └── scraper/
+│       ├── __init__.py         # Modular scraper re-exports
+│       ├── models.py           # 7 Scraper database models (districts, tehsils, commodities, prices)
+│       ├── schemas.py          # Pydantic schemas for AMIS and PSBA pricing representations
+│       ├── amis_scraper.py     # Pure AMIS HTTP extraction, 3-day lookback, and HTML parsing
+│       ├── psba_scraper.py     # Pure PSBA HTTP extraction, categorized parsing, and savings calculation
+│       ├── services.py         # Ingestion pipelines, bidirectional fallback inheritance, and scheduler
+│       ├── routers.py          # REST endpoints for AMIS, PSBA, unified aliases, and admin triggers
+│       └── deps.py             # Scraper dependencies integrating with app/account RBAC
+├── templates/
+│   ├── index.html              # Public dual-portal price intelligence frontend dashboard
+│   └── google_auth/            # Google OAuth login, profile, and callback feedback views
+└── tests/
+    ├── test_auth_flow.py       # Authentication unit and integration tests
+    └── test_scraper_api.py     # Scraper endpoint tests, inheritance checks, and RBAC verification
+</pre>
+
+<h2>4. Module Deep-Dive: Authentication & User Management</h2>
+<h3>4.1 Account Lifecycle & Credential Security</h3>
+<ul>
+  <li><strong>Password Storage:</strong> Passwords are never stored in plaintext. They are salted and hashed using <code>bcrypt</code> via Passlib's <code>CryptContext</code> with default work factors that are immune to offline rainbow table and dictionary attacks.</li>
+  <li><strong>JWT Access Tokens:</strong> Issued upon authentication with short lifetimes (configurable via <code>JWT_ACCESS_TOKEN_TIME_MIN</code>, default 15-30 minutes). Encodes the user ID in the <code>sub</code> claim. The decoding routine strictly enforces <code>algorithms=[JWT_ALGORITHM]</code> (rejecting algorithm confusion exploits like 'none') and checks UTC expiration.</li>
+  <li><strong>Database-Backed Refresh Tokens:</strong> Cryptographically generated UUIDv4 tokens stored in the <code>refresh_tokens</code> MySQL table. Enforces multi-day expiration (<code>JWT_REFRESH_TOKEN_TIME_DAY</code>, default 7 days), single-use rotation (the old token is revoked on exchange), and explicit invalidation upon user logout.</li>
+  <li><strong>Cookie Transport:</strong> Tokens are transported via HTTP response cookies with <code>HttpOnly=True</code>, preventing client-side JavaScript theft via XSS. Configured with <code>SameSite="lax"</code> for CSRF mitigation.</li>
+  <li><strong>Email Verification & Password Reset:</strong> Asynchronously dispatches cryptographically signed action tokens via <code>aiosmtplib</code> and Mailtrap SMTP. Tokens include dedicated purpose claims (<code>type="verify_email"</code> or <code>type="reset_password"</code>) that cannot be interchanged.</li>
+  <li><strong>Role-Based Access Control (RBAC):</strong> Users possess <code>is_active</code>, <code>is_verified</code>, and <code>is_admin</code> flags. Administrative endpoints (such as triggering live web scrapes) strictly require the <code>require_admin</code> dependency.</li>
+</ul>
+
+<h3>4.2 Google OAuth 2.0 / OpenID Connect Architecture</h3>
+<p>
+Integrated via Authlib using official Google OAuth 2.0 endpoints. When a user initiates Google Sign-In:
+</p>
+<ol>
+  <li>The backend generates a cryptographically random <code>state</code> token, caches it in a signed session cookie via Starlette's <code>SessionMiddleware</code>, and redirects the browser to Google's consent screen.</li>
+  <li>Upon callback, the backend validates the <code>state</code> token (preventing CSRF), exchanges the authorization code for an ID token, and verifies Google's cryptographic signature.</li>
+  <li>The user's verified Google email is extracted. If an account already exists with that email, the Google ID is linked; if not, a new account is automatically provisioned with <code>is_verified=True</code>.</li>
+  <li>Standard HttpOnly JWT access and refresh cookies are issued, providing a unified session experience across local and Google users.</li>
+</ol>
+
+<h2>5. Module Deep-Dive: Dual-Source Agricultural Scraper Engine</h2>
+<h3>5.1 AMIS Scraper (amis.pk) Pipeline</h3>
+<ul>
+  <li><strong>Geographical Coverage:</strong> All 36 administrative districts of Punjab (Lahore, Faisalabad, Rawalpindi, Multan, Gujranwala, Sargodha, Bahawalpur, Sialkot, Sheikhupura, Rahim Yar Khan, Jhang, D.G. Khan, etc.) and over 140 administrative tehsils.</li>
+  <li><strong>136 Canonical Commodities with Urdu Script:</strong> Standardized taxonomy divided into 3 categories:
+    <ul>
+      <li><strong>Grains (46 items):</strong> Wheat, Rice Basmati Super (New), Rice (IRRI), Paddy Basmati, Sugar, Moong Pulse Kori, Mash Pulse(local), Gram White Bareek, Gram Flour (بیسن), Jaggery (گڑ), Canola, Sunflower, Sesame, etc.</li>
+      <li><strong>Vegetables (40 items):</strong> Potato (Fresh), Onion, Tomato, Garlic (China), Ginger (China), Lady Finger/Okra (بھنڈی توری), Bottle Gourd (کدو), Bitter Gourd (کریلا), Brinjal/Eggplant (بینگن), Cauliflower, Cabbage, Spinach, Green Chilli, etc.</li>
+      <li><strong>Fruits (50 items):</strong> Apple (Kala Kulu), Banana, Mango (Chaunsa), Guava, Orange/Kinnow, Pomegranate, Grapes (Sundar Khani), Peach, Watermelon, Melon, Papaya, Dates, Sweet Lime/Mousambi, etc.</li>
+    </ul>
+  </li>
+  <li><strong>3-Day Historical Lookback Window:</strong> Agricultural mandis do not report every commodity every day (especially on Sundays and national holidays). The scraper queries <code>target_date</code>, then <code>target_date - 1 day</code>, and then <code>target_date - 2 days</code>, ensuring zero blank pages for the user.</li>
+  <li><strong>Tehsil-District Fallback & Inheritance:</strong> If a tehsil mandi has no direct price report for a commodity, it automatically inherits the District Headquarters benchmark price. The record is flagged with <code>is_inherited=True</code> and <code>inheritance_source="DISTRICT_TO_TEHSIL"</code>, allowing consumers to see estimated local rates while distinguishing them from direct market bids.</li>
+  <li><strong>District Benchmark Deduplication:</strong> When multiple mandis within a district report varying prices, the district query aggregates and averages min, max, and modal rates across reporting markets, returning exactly 136 unique commodity rows (eliminating duplicate item rows).</li>
+</ul>
+
+<h3>5.2 PSBA Scraper (psba.gop.pk - Sahulat Bazaars) Pipeline</h3>
+<ul>
+  <li><strong>Geographical Coverage:</strong> 31 major urban centers across Punjab.</li>
+  <li><strong>5 Categorized Sections:</strong> Vegetables, Fruits, Grains, Meat & Eggs, Pulses.</li>
+  <li><strong>Nested JSON/HTML Parsing:</strong> Safely traverses dynamic AJAX payloads and nested <code>product</code> objects, extracting the commodity name, subsidized rate, open market benchmark, and unit of measurement.</li>
+  <li><strong>Consumer Savings Calculation:</strong> Computes the exact rupee discount (<code>market_price - price</code>) and percentage savings (<code>(savings / market_price) * 100</code>) provided by government-run Sahulat Bazaars.</li>
+</ul>
+
+<h3>5.3 Background Lifespan Scheduler Daemon</h3>
+<p>
+Runs as a non-blocking asynchronous task managed by FastAPI's <code>lifespan</code> context.
+</p>
+<ul>
+  <li><strong>Target Execution Times:</strong> Automated execution at 08:00 PKT (initial morning market opening) and 10:00 PKT (consolidation of regional reporting).</li>
+  <li><strong>Zero-Cost Boot Idempotency:</strong> When the web server restarts or is deployed, the scheduler checks if today's price records already exist in MySQL. If records are present, it skips execution, preventing redundant network calls and eliminating duplicate database entries.</li>
+  <li><strong>Polite Network Footprint:</strong> Inserts randomized delays (0.8s to 1.5s) between tehsil queries to prevent rate-limiting or denial-of-service triggers on governmental servers.</li>
+</ul>
+
+<h2>6. Complete Database Architecture & Entity Relationship Diagram (ERD)</h2>
+<p>
+The database comprises <strong>9 relational tables</strong> engineered with strict foreign key constraints, cascading referential integrity, and composite B-tree indexes for fast geospatial and chronological queries.
+</p>
+
+<h3>6.1 Entity Relationship Diagram (Visual Schema)</h3>
+<pre>
+   +-----------------------------------------------------------------------------------+
+   |                                 FOODGUARD DATABASE                                |
+   +-----------------------------------------------------------------------------------+
+
+   [ users ]
+      |  1
+      |
+      |  N
+   [ refresh_tokens ]
+
+
+   [ amis_districts ] <-----+
+      |  1                  |
+      |                     |
+      |  N                  |  1
+   [ amis_tehsils ]         |
+      |  1                  |
+      |                     |
+      |  N                  |  N
+   [ amis_price_records ] --+
+      |  N
+      |
+      |  1
+   [ amis_commodities ]
+
+
+   [ psba_cities ]
+      |  1
+      |
+      |  N
+   [ psba_price_records ]
+      |  N
+      |
+      |  1
+   [ psba_commodities ]
+</pre>
+
+<h3>6.2 Detailed Table Specifications</h3>
+
+<h4>Table 1: users</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>Unique internal user identity number.</td>
+  </tr>
+  <tr>
+    <td>email</td>
+    <td>VARCHAR(255)</td>
+    <td>UNIQUE, INDEX</td>
+    <td>No</td>
+    <td>User's email address (lowercase, validated).</td>
+  </tr>
+  <tr>
+    <td>hashed_password</td>
+    <td>VARCHAR(255)</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Bcrypt salted password hash (NULL for Google-only users).</td>
+  </tr>
+  <tr>
+    <td>google_id</td>
+    <td>VARCHAR(255)</td>
+    <td>UNIQUE, INDEX</td>
+    <td>Yes</td>
+    <td>Google OpenID Connect subject identifier ('sub').</td>
+  </tr>
+  <tr>
+    <td>is_active</td>
+    <td>BOOLEAN</td>
+    <td>DEFAULT TRUE</td>
+    <td>No</td>
+    <td>Account active status flag (deactivation toggle).</td>
+  </tr>
+  <tr>
+    <td>is_admin</td>
+    <td>BOOLEAN</td>
+    <td>DEFAULT FALSE</td>
+    <td>No</td>
+    <td>Administrative RBAC flag for scraper triggers.</td>
+  </tr>
+  <tr>
+    <td>is_verified</td>
+    <td>BOOLEAN</td>
+    <td>DEFAULT FALSE</td>
+    <td>No</td>
+    <td>Email verification confirmation flag.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT UTC_TIMESTAMP</td>
+    <td>No</td>
+    <td>Account creation timestamp.</td>
+  </tr>
+  <tr>
+    <td>updated_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT UTC_TIMESTAMP, ON UPDATE</td>
+    <td>No</td>
+    <td>Last account update timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 2: refresh_tokens</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>Token identifier.</td>
+  </tr>
+  <tr>
+    <td>user_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (users.id) ON DELETE CASCADE, INDEX</td>
+    <td>No</td>
+    <td>Owning user reference.</td>
+  </tr>
+  <tr>
+    <td>token</td>
+    <td>VARCHAR(255)</td>
+    <td>INDEX</td>
+    <td>No</td>
+    <td>Cryptographic UUIDv4 refresh token string.</td>
+  </tr>
+  <tr>
+    <td>expires_at</td>
+    <td>DATETIME</td>
+    <td>None</td>
+    <td>No</td>
+    <td>UTC timestamp when refresh token becomes invalid.</td>
+  </tr>
+  <tr>
+    <td>revoked</td>
+    <td>BOOLEAN</td>
+    <td>DEFAULT FALSE</td>
+    <td>No</td>
+    <td>Single-use revocation status.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT UTC_TIMESTAMP</td>
+    <td>No</td>
+    <td>Token issuance timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 3: amis_districts</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>District ID (1 to 36 across Punjab).</td>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>VARCHAR(100)</td>
+    <td>UNIQUE, INDEX</td>
+    <td>No</td>
+    <td>Official district name (e.g. Lahore, Faisalabad, Attock).</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Seeding timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 4: amis_tehsils</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>Tehsil record ID.</td>
+  </tr>
+  <tr>
+    <td>district_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (amis_districts.id) ON DELETE CASCADE, INDEX</td>
+    <td>No</td>
+    <td>Parent administrative district reference.</td>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>VARCHAR(100)</td>
+    <td>INDEX</td>
+    <td>No</td>
+    <td>Tehsil / Mandi name (e.g. Fateh Jang, Gujar Khan).</td>
+  </tr>
+  <tr>
+    <td>commodity_id_param</td>
+    <td>INTEGER</td>
+    <td>INDEX</td>
+    <td>No</td>
+    <td>Internal numeric parameter utilized on amis.pk dropdowns.</td>
+  </tr>
+  <tr>
+    <td>source_url</td>
+    <td>TEXT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Direct reporting URL on amis.pk.</td>
+  </tr>
+  <tr>
+    <td>is_district_headquarter</td>
+    <td>BOOLEAN</td>
+    <td>DEFAULT FALSE</td>
+    <td>No</td>
+    <td>Flag indicating if this tehsil is the district HQ benchmark.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Seeding timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 5: amis_commodities</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY (1 to 136)</td>
+    <td>No</td>
+    <td>Canonical commodity identifier matching amis.pk parameter.</td>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>VARCHAR(150)</td>
+    <td>UNIQUE, INDEX</td>
+    <td>No</td>
+    <td>Standardized name with Urdu script (e.g., Jaggery (گڑ)).</td>
+  </tr>
+  <tr>
+    <td>category</td>
+    <td>VARCHAR(50)</td>
+    <td>INDEX</td>
+    <td>Yes</td>
+    <td>Broad agricultural category: Grains, Vegetables, or Fruits.</td>
+  </tr>
+  <tr>
+    <td>unit</td>
+    <td>VARCHAR(50)</td>
+    <td>DEFAULT 'Kg / 100Kg'</td>
+    <td>No</td>
+    <td>Trading unit of measurement.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Seeding timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 6: amis_price_records</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>Unique price record sequence number.</td>
+  </tr>
+  <tr>
+    <td>district_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (amis_districts.id) ON DELETE CASCADE, INDEX</td>
+    <td>No</td>
+    <td>Reporting district reference.</td>
+  </tr>
+  <tr>
+    <td>tehsil_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (amis_tehsils.id) ON DELETE CASCADE, INDEX</td>
+    <td>Yes</td>
+    <td>Specific reporting tehsil (NULL if district-level aggregate).</td>
+  </tr>
+  <tr>
+    <td>commodity_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (amis_commodities.id) ON DELETE CASCADE, INDEX</td>
+    <td>No</td>
+    <td>Canonical commodity reference.</td>
+  </tr>
+  <tr>
+    <td>min_price</td>
+    <td>FLOAT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Minimum recorded wholesale price (Rs. per unit).</td>
+  </tr>
+  <tr>
+    <td>max_price</td>
+    <td>FLOAT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Maximum recorded wholesale price (Rs. per unit).</td>
+  </tr>
+  <tr>
+    <td>modal_price</td>
+    <td>FLOAT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Most frequently transacted modal price (Rs. per unit).</td>
+  </tr>
+  <tr>
+    <td>price_date</td>
+    <td>DATE</td>
+    <td>INDEX</td>
+    <td>No</td>
+    <td>Calendar date for which prices are valid.</td>
+  </tr>
+  <tr>
+    <td>is_inherited</td>
+    <td>BOOLEAN</td>
+    <td>DEFAULT FALSE</td>
+    <td>No</td>
+    <td>True if rate was derived from District fallback benchmarking.</td>
+  </tr>
+  <tr>
+    <td>inheritance_source</td>
+    <td>VARCHAR(50)</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Provenance tracker (e.g. "DISTRICT_TO_TEHSIL").</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Database ingestion timestamp.</td>
+  </tr>
+</table>
+<p><em>Indexes: Composite index on <code>(district_id, tehsil_id, commodity_id, price_date)</code>, <code>(district_id, price_date)</code>, <code>(tehsil_id, price_date)</code>.</em></p>
+
+<h4>Table 7: psba_cities</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>City identifier (1 to 31 across Punjab).</td>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>VARCHAR(100)</td>
+    <td>UNIQUE, INDEX</td>
+    <td>No</td>
+    <td>City name (e.g. Faisalabad, Lahore, Rawalpindi, Sahiwal).</td>
+  </tr>
+  <tr>
+    <td>psba_district_id</td>
+    <td>VARCHAR(100)</td>
+    <td>INDEX</td>
+    <td>Yes</td>
+    <td>Governmental authority internal district identifier.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Seeding timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 8: psba_commodities</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>Sahulat Bazaar commodity identifier.</td>
+  </tr>
+  <tr>
+    <td>name</td>
+    <td>VARCHAR(150)</td>
+    <td>UNIQUE, INDEX</td>
+    <td>No</td>
+    <td>Item name (e.g. Potato, Onion, Beef, Egg, Dal Chana).</td>
+  </tr>
+  <tr>
+    <td>category</td>
+    <td>VARCHAR(50)</td>
+    <td>INDEX</td>
+    <td>Yes</td>
+    <td>Vegetables, Fruits, Grains, Meat & Eggs, or Pulses.</td>
+  </tr>
+  <tr>
+    <td>unit</td>
+    <td>VARCHAR(50)</td>
+    <td>DEFAULT 'kg'</td>
+    <td>No</td>
+    <td>Retail unit (e.g., kg, dozen).</td>
+  </tr>
+  <tr>
+    <td>image_url</td>
+    <td>TEXT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Commodity icon/image link from PSBA portal.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Seeding timestamp.</td>
+  </tr>
+</table>
+
+<h4>Table 9: psba_price_records</h4>
+<table class="table-erd">
+  <tr>
+    <th>Field Name</th>
+    <th>Data Type</th>
+    <th>Constraints & Key</th>
+    <th>Null?</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>INTEGER</td>
+    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+    <td>No</td>
+    <td>Price entry identifier.</td>
+  </tr>
+  <tr>
+    <td>city_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (psba_cities.id) ON DELETE CASCADE, INDEX</td>
+    <td>No</td>
+    <td>Reference to reporting city.</td>
+  </tr>
+  <tr>
+    <td>commodity_id</td>
+    <td>INTEGER</td>
+    <td>FOREIGN KEY (psba_commodities.id) ON DELETE CASCADE, INDEX</td>
+    <td>No</td>
+    <td>Reference to Sahulat commodity.</td>
+  </tr>
+  <tr>
+    <td>price</td>
+    <td>FLOAT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Subsidized Sahulat Bazaar retail price (Rs.).</td>
+  </tr>
+  <tr>
+    <td>market_price</td>
+    <td>FLOAT</td>
+    <td>None</td>
+    <td>Yes</td>
+    <td>Prevailing open market / Deputy Commissioner rate (Rs.).</td>
+  </tr>
+  <tr>
+    <td>price_date</td>
+    <td>DATE</td>
+    <td>INDEX</td>
+    <td>No</td>
+    <td>Calendar date for which prices apply.</td>
+  </tr>
+  <tr>
+    <td>created_at</td>
+    <td>DATETIME</td>
+    <td>DEFAULT CURRENT_TIMESTAMP</td>
+    <td>No</td>
+    <td>Ingestion timestamp.</td>
+  </tr>
+</table>
+<p><em>Indexes: Composite index on <code>(city_id, commodity_id, price_date)</code>, <code>(city_id, price_date)</code>.</em></p>
+
+<h2>7. Complete API Endpoints Catalog</h2>
+<table>
+  <tr>
+    <th>HTTP Method</th>
+    <th>Endpoint Path</th>
+    <th>Auth / Role</th>
+    <th>Description & Output</th>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/account/register</code></td>
+    <td>Public</td>
+    <td>Registers new user account, hashes password, triggers email verification.</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/account/login</code></td>
+    <td>Public</td>
+    <td>Verifies credentials, issues HttpOnly access_token and refresh_token cookies.</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/account/logout</code></td>
+    <td>Public</td>
+    <td>Revokes refresh token in MySQL and clears client auth cookies.</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/account/refresh</code></td>
+    <td>Cookie Token</td>
+    <td>Rotates single-use refresh token and issues fresh short-lived access token.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/account/google/login</code></td>
+    <td>Public</td>
+    <td>Initiates Google OAuth 2.0 flow with cryptographic state CSRF protection.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/account/google/callback</code></td>
+    <td>Public</td>
+    <td>Exchanges Google auth code, links user by email, sets auth cookies.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/amis/districts</code></td>
+    <td>Public</td>
+    <td>Returns all 36 Punjab districts with nested tehsil hierarchies.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/amis/commodities</code></td>
+    <td>Public</td>
+    <td>Returns 136 canonical commodities grouped by Grains, Vegetables, Fruits.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/amis/prices/{district_id}</code></td>
+    <td>Public</td>
+    <td>Aggregated district benchmark prices (deduplicated to 136 unique items).</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/amis/tehsils/{tehsil_id}/prices</code></td>
+    <td>Public</td>
+    <td>Tehsil-specific price bids with automated fallback benchmark inheritance.</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/v1/amis/trigger</code></td>
+    <td>Admin Required</td>
+    <td>Manually triggers asynchronous AMIS web scrape in background task.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/psba/cities</code></td>
+    <td>Public</td>
+    <td>Lists all 31 Punjab cities tracked by Sahulat Bazaars Authority.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/psba/prices/{city_id}</code></td>
+    <td>Public</td>
+    <td>Returns categorized daily rates, open market rates, and savings values.</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/v1/psba/trigger</code></td>
+    <td>Admin Required</td>
+    <td>Manually triggers asynchronous PSBA extraction across all cities.</td>
+  </tr>
+  <tr>
+    <td><code>GET</code></td>
+    <td><code>/api/v1/scraper/health</code></td>
+    <td>Public</td>
+    <td>Diagnostics endpoint reporting seed counts and latest price dates.</td>
+  </tr>
+  <tr>
+    <td><code>POST</code></td>
+    <td><code>/api/v1/scraper/seed</code></td>
+    <td>Admin Required</td>
+    <td>Re-executes idempotent metadata seeds for districts and commodities.</td>
+  </tr>
+</table>
+
+<h2>8. Frontend Intelligence Portal & UI/UX Design</h2>
+<p>
+The landing page (<code>/</code> and <code>/prices</code>) is rendered from <code>templates/index.html</code>.
+</p>
+<ul>
+  <li><strong>Unrestricted Public Intelligence:</strong> Farmers and citizens do not require login to view live prices. Authentication is reserved for advanced features, price alerts, and administrative triggers.</li>
+  <li><strong>Dual Portal Tab Switching:</strong> Seamless toggle between <em>AMIS Wholesale Mandis</em> and <em>PSBA Sahulat Bazaars</em> without full page reloads.</li>
+  <li><strong>Interactive Filtering:</strong> Live keystroke search filtering by commodity name, instant category pills (ALL, Grains, Vegetables, Fruits, Meat & Eggs, Pulses), and dynamic cascading tehsil dropdowns.</li>
+  <li><strong>Transparent Sourcing Badges:</strong> Clearly marks whether a tehsil price is <code>Market Direct</code> or <code>District Benchmark</code> (inherited), upholding statistical transparency.</li>
+  <li><strong>Savings Visualizer:</strong> Displays subsidized Sahulat rates side-by-side with open market rates, highlighting green savings badges (e.g. <code>Save Rs. 20 (25%)</code>).</li>
+</ul>
+
+<h2>9. Security Architecture & Audit Hardening</h2>
+<table class="table-security">
+  <tr>
+    <th>Security Domain</th>
+    <th>Threat Vector</th>
+    <th>FoodGuard Implementation & Protection</th>
+  </tr>
+  <tr>
+    <td><strong>SQL Injection</strong></td>
+    <td>CWE-89</td>
+    <td>100% Parameterized queries via SQLAlchemy 2.0 ORM expressions (<code>select()</code>, <code>where()</code>). Zero string concatenation.</td>
+  </tr>
+  <tr>
+    <td><strong>Cross-Site Scripting</strong></td>
+    <td>CWE-79</td>
+    <td>Added <code>escapeHtml()</code> client-side entity encoder to <code>templates/index.html</code> for all dynamic table interpolations; dropdowns use safe <code>textContent</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Defensive Headers</strong></td>
+    <td>CWE-693</td>
+    <td>Integrated <code>SecurityHeadersMiddleware</code> in <code>main.py</code> setting <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>X-XSS-Protection: 1; mode=block</code>, and <code>Referrer-Policy: strict-origin-when-cross-origin</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>Cross-Origin Security</strong></td>
+    <td>CWE-942</td>
+    <td>Explicit CORS allow-listing (<code>FRONTEND_URL</code>, localhost); strictly disallows wildcard origins (<code>*</code>) when handling credentials.</td>
+  </tr>
+  <tr>
+    <td><strong>Authentication Attacks</strong></td>
+    <td>CWE-287 / CWE-306</td>
+    <td>Memory-hard <code>bcrypt</code> password hashing, signed JWT with algorithm verification (HS256), and database-enforced refresh token single-use revocation.</td>
+  </tr>
+  <tr>
+    <td><strong>Privilege Escalation</strong></td>
+    <td>CWE-862</td>
+    <td>All scraper execution endpoints protected by <code>require_admin</code> dependency. Non-admin calls receive 401 Unauthorized or 403 Forbidden.</td>
+  </tr>
+</table>
+
+<h2>10. Production Deployment & Future Roadmap</h2>
+<h3>10.1 Production Deployment Guidelines (Oracle Cloud / Ubuntu VPS)</h3>
+<ol>
+  <li><strong>Environment Configuration:</strong> Create a production <code>.env</code> file with strong secrets:
+    <pre>
+JWT_SECRET_KEY=&lt;secure_random_64_character_hex_key&gt;
+JWT_ALGORITHM=HS256
+FRONTEND_URL=https://foodguard.pk
+DB_USER=foodguard_user
+DB_PASS=&lt;strong_database_password&gt;
+DB_NAME=foodguard_db
+DB_HOST=127.0.0.1
+DB_PORT=3306
+GOOGLE_CLIENT_ID=&lt;google_oauth_client_id&gt;
+GOOGLE_CLIENT_SECRET=&lt;google_oauth_client_secret&gt;
+GOOGLE_REDIRECT_URI=https://foodguard.pk/api/account/google/callback
+    </pre>
+  </li>
+  <li><strong>HTTPS & Cookie Hardening:</strong> In production over HTTPS, update <code>main.py</code> SessionMiddleware to <code>https_only=True</code> and auth cookies to <code>secure=True</code>.</li>
+  <li><strong>Process Manager (Systemd):</strong> Configure a systemd service running Uvicorn workers:
+    <pre>
+[Unit]
+Description=FoodGuard FastAPI Application
+After=network.target mysql.service
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/Foodguardwebsite
+ExecStart=/var/www/Foodguardwebsite/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 4
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+    </pre>
+  </li>
+  <li><strong>Nginx Reverse Proxy & SSL:</strong> Proxy requests from port 80/443 to 127.0.0.1:8000 with Certbot Let's Encrypt SSL.</li>
+</ol>
+
+<h3>10.2 Future Roadmap</h3>
+<ul>
+  <li><strong>Machine Learning Price Forecasting:</strong> Integrating Time-Series models (ARIMA / LSTM) trained on accumulated historical price records to generate 7-day and 30-day commodity price forecasts.</li>
+  <li><strong>SMS & WhatsApp Price Alerts:</strong> Daily price notifications to farmers for their local district benchmarks.</li>
+  <li><strong>Mobile Progressive Web App (PWA):</strong> Offline-capable caching of downloaded district commodity price sheets.</li>
+</ul>
+
+<hr style="border: none; border-top: 1pt solid #cbd5e1; margin: 20pt 0;">
+<p style="text-align: center; color: #64748b; font-size: 9pt;">
+  FoodGuard Punjab Technical Architecture Specification &copy; 2026. All Rights Reserved.
+</p>
+
+</body>
+</html>

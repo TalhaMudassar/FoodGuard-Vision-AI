@@ -1,0 +1,373 @@
+"""
+Commodity Category Classification Engine for AMIS & PSBA.
+Maps English and Urdu agricultural commodity names into exact food categories:
+- Vegetables
+- Fruits
+- Grains
+- Meat & Eggs
+- Pulses
+"""
+
+import re
+from typing import Optional, List
+
+COMMODITY_CATEGORIES: List[str] = [
+    "Vegetables",
+    "Fruits",
+    "Grains",
+    "Meat & Eggs",
+    "Pulses",
+]
+
+# Keyword patterns for each category (case-insensitive)
+PULSE_PATTERNS = [
+    r"\bda*l\b",
+    r"\bpulse\b",
+    r"\bchana\b",
+    r"\bgram\b",
+    r"\bmoong\b",
+    r"\bmash\b",
+    r"\bmasoor\b",
+    r"\blobia\b",
+    r"\brrajma\b",
+    r"\bbesan\b",
+    r"\bbasin\b",
+    r"\blentil\b",
+    r"\bbeans\b",
+    r"دال",
+    r"چنا",
+    r"مونگ",
+    r"ماش",
+    r"مسور",
+    r"لوبیا",
+    r"بیسن",
+    r"راجما",
+]
+
+MEAT_EGG_PATTERNS = [
+    r"\bchicken\b",
+    r"\bbroiler\b",
+    r"\bmurghi*\b",
+    r"\blive\s*bird\b",
+    r"\beggs*\b",
+    r"\banda\b",
+    r"\banday\b",
+    r"\bbeef\b",
+    r"\bmutton\b",
+    r"\bmeat\b",
+    r"\bgosht\b",
+    r"\bfish\b",
+    r"\bmachli\b",
+    r"\bbakra\b",
+    r"\bdumba\b",
+    r"\bchhatra\b",
+    r"\bpoultry\b",
+    r"\bbuffalo\b",
+    r"\bcow\b",
+    r"مرغی",
+    r"برائلر",
+    r"انڈ[اے]",
+    r"گوشت",
+    r"بیف",
+    r"مٹن",
+    r"مچھلی",
+    r"بکرا",
+]
+
+VEGETABLE_PATTERNS = [
+    r"\bpotato\b",
+    r"\baloo\b",
+    r"\bonion\b",
+    r"\bpiyaz\b",
+    r"\btomato\b",
+    r"\btamatar\b",
+    r"\bgarlic\b",
+    r"\blehsan\b",
+    r"\bginger\b",
+    r"\badrak\b",
+    r"\blemon\b",
+    r"\blimon\b",
+    r"\bnimbu\b",
+    r"\bbrinjal\b",
+    r"\beggplant\b",
+    r"\bbaingan\b",
+    r"\bcabbage\b",
+    r"\bcauliflower\b",
+    r"\bgobi\b",
+    r"\bokra\b",
+    r"\blady\s*finger\b",
+    r"\bbhindi\b",
+    r"\bspinach\b",
+    r"\bpalak\b",
+    r"\bpeas*\b",
+    r"\bmatar\b",
+    r"\bcarrot\b",
+    r"\bgajar\b",
+    r"\bturnip\b",
+    r"\bshaljam\b",
+    r"\bshalgam\b",
+    r"\bradish\b",
+    r"\bmoli\b",
+    r"\bcucumber\b",
+    r"\bkheera\b",
+    r"\bcapsicum\b",
+    r"\bshimla\b",
+    r"\bbitter\s*gourd\b",
+    r"\bkarela\b",
+    r"\bbottle\s*gourd\b",
+    r"\blauki\b",
+    r"\bghiya\b",
+    r"\bkaddu\b",
+    r"\bpumpkin\b",
+    r"\bzucchini\b",
+    r"\btori\b",
+    r"\btinda\b",
+    r"\bcocoyam\b",
+    r"\barvi\b",
+    r"\barbi\b",
+    r"\bchilli\b",
+    r"\bchili\b",
+    r"\bmirch\b",
+    r"\bcoriander\b",
+    r"\bdhaniya\b",
+    r"\bmint\b",
+    r"\bpudina\b",
+    r"\bfenugreek\b",
+    r"\bmethi\b",
+    r"\bmongray\b",
+    r"\bsaag\b",
+    r"\bmustard\s*greens\b",
+    r"\bbeetroot\b",
+    r"\bchukandar\b",
+    r"\blettuce\b",
+    r"\bsalad\b",
+    r"آلو",
+    r"پیاز",
+    r"ٹماٹر",
+    r"لہسن",
+    r"ادرک",
+    r"لیموں",
+    r"بینگن",
+    r"گوبھی",
+    r"بھنڈی",
+    r"پالک",
+    r"مٹر",
+    r"گاجر",
+    r"شلجم",
+    r"مولی",
+    r"کھیرا",
+    r"شملہ",
+    r"کریلا",
+    r"کدو",
+    r"گھیا",
+    r"ٹنڈا",
+    r"اروی",
+    r"مرچ",
+    r"دھنیا",
+    r"پودینہ",
+    r"میتھی",
+    r"مونگرے",
+    r"ساگ",
+    r"چکندر",
+]
+
+FRUIT_PATTERNS = [
+    r"\bapple\b",
+    r"\bseb\b",
+    r"\bbanana\b",
+    r"\bkela\b",
+    r"\bguava\b",
+    r"\bamrood\b",
+    r"\bmango\b",
+    r"\baam\b",
+    r"\bkinnow\b",
+    r"\borange\b",
+    r"\bmalta\b",
+    r"\bfruiter\b",
+    r"\bmusambi\b",
+    r"\bcitrus\b",
+    r"\bmandarin\b",
+    r"\bmelon\b",
+    r"\bwater\s*melon\b",
+    r"\bkharbooza\b",
+    r"\btarbooz\b",
+    r"\bgarma\b",
+    r"\bsarda\b",
+    r"\bdates*\b",
+    r"\bkhajoor\b",
+    r"\bpomegranate\b",
+    r"\banar\b",
+    r"\bgrapes*\b",
+    r"\bangoor\b",
+    r"\bpapaya\b",
+    r"\bpapita\b",
+    r"\bpeach\b",
+    r"\baroo\b",
+    r"\badoo\b",
+    r"\bplum\b",
+    r"\baloo\s*bukhara\b",
+    r"\bapricot\b",
+    r"\bkhubani\b",
+    r"\bstrawberry\b",
+    r"\bchikoo\b",
+    r"\bpear\b",
+    r"\bnashpati\b",
+    r"\bloquat\b",
+    r"\blychee\b",
+    r"\blitchi\b",
+    r"\bfalsa\b",
+    r"\bphalsa\b",
+    r"\bgrapefruit\b",
+    r"\bjamun\b",
+    r"\bshehtoot\b",
+    r"\banjeer\b",
+    r"\bfig\b",
+    r"\bnariyal\b",
+    r"\bcoconut\b",
+    r"\bjapani\s*phal\b",
+    r"\bpersimmon\b",
+    r"سیب",
+    r"کیلا",
+    r"امرود",
+    r"آم",
+    r"کینو",
+    r"مالٹا",
+    r"مسمی",
+    r"سنگترہ",
+    r"خربوزہ",
+    r"تربوز",
+    r"گرما",
+    r"سردہ",
+    r"کھجور",
+    r"انار",
+    r"انگور",
+    r"پپیتا",
+    r"آڑو",
+    r"آلو\s*بخارہ",
+    r"خوبانی",
+    r"اسٹرابیری",
+    r"چیکو",
+    r"ناشپاتی",
+    r"لوکاٹ",
+    r"لیچی",
+    r"فالسہ",
+    r"جامن",
+    r"انجیر",
+    r"ناریل",
+    r"جاپانی\s*پھل",
+]
+
+GRAIN_PATTERNS = [
+    r"\bwheat\b",
+    r"\bgandum\b",
+    r"\bflour\b",
+    r"\batta\b",
+    r"\bchakki\b",
+    r"\bmaida\b",
+    r"\bsuji\b",
+    r"\bsemolina\b",
+    r"\brice\b",
+    r"\bchawal\b",
+    r"\bbasmati\b",
+    r"\birri\b",
+    r"\bsella\b",
+    r"\bkainat\b",
+    r"\bpaddy\b",
+    r"\bdhan\b",
+    r"\bmaize\b",
+    r"\bcorn\b",
+    r"\bmakki\b",
+    r"\bbarley\b",
+    r"\bjow\b",
+    r"\bjau\b",
+    r"\bmillet\b",
+    r"\bbajra\b",
+    r"\bsorghum\b",
+    r"\bjowar\b",
+    r"\bsugar\b",
+    r"\bcheeni\b",
+    r"\bgur\b",
+    r"\bjaggery\b",
+    r"\bshakar\b",
+    r"\bbrown\s*sugar\b",
+    r"\bcanola\b",
+    r"\bsunflower\b",
+    r"\bsesame\b",
+    r"\btil\b",
+    r"\bmustard\s*seed\b",
+    r"\brape\s*seed\b",
+    r"\btorya\b",
+    r"\bbanola\b",
+    r"\bcotton\b",
+    r"\bfodder\b",
+    r"\bstraw\b",
+    r"\bbhoosa\b",
+    r"\btoori\b",
+    r"گندم",
+    r"آٹا",
+    r"میدہ",
+    r"سوجی",
+    r"چاول",
+    r"باسمتی",
+    r"اری",
+    r"سیلا",
+    r"کائنات",
+    r"دھان",
+    r"مکئی",
+    r"جو",
+    r"باجرہ",
+    r"جوار",
+    r"چینی",
+    r"گڑ",
+    r"شکر",
+    r"کینولا",
+    r"سورج\s*مکھی",
+    r"تل",
+    r"سرسوں",
+    r"توریا",
+    r"بنولہ",
+    r"چارہ",
+    r"توڑی",
+]
+
+
+def classify_commodity(name: Optional[str], default_category: Optional[str] = None) -> str:
+    """
+    Classifies a commodity name (English or Urdu) into one of the 5 canonical categories:
+    'Vegetables', 'Fruits', 'Grains', 'Meat & Eggs', 'Pulses'.
+    """
+    if not name or not isinstance(name, str):
+        return default_category or "Vegetables"
+
+    raw = name.strip().lower()
+
+    # Priority 1: Meat & Eggs (highest priority to avoid overlap)
+    for pat in MEAT_EGG_PATTERNS:
+        if re.search(pat, raw, re.IGNORECASE):
+            return "Meat & Eggs"
+
+    # Priority 2: Pulses (e.g. Daal, Gram, Moong, Mash, Masoor, Besan)
+    for pat in PULSE_PATTERNS:
+        if re.search(pat, raw, re.IGNORECASE):
+            return "Pulses"
+
+    # Priority 3: Vegetables (e.g. Potato, Onion, Tomato, Garlic, Ginger, etc.)
+    for pat in VEGETABLE_PATTERNS:
+        if re.search(pat, raw, re.IGNORECASE):
+            return "Vegetables"
+
+    # Priority 4: Fruits (e.g. Apple, Banana, Guava, Mango, Kinnow, etc.)
+    for pat in FRUIT_PATTERNS:
+        if re.search(pat, raw, re.IGNORECASE):
+            return "Fruits"
+
+    # Priority 5: Grains (e.g. Wheat, Flour/Atta, Rice, Maize, Sugar, Gur, etc.)
+    for pat in GRAIN_PATTERNS:
+        if re.search(pat, raw, re.IGNORECASE):
+            return "Grains"
+
+    # Fallback checking if provided default_category matches one of the canonical categories
+    if default_category and default_category in COMMODITY_CATEGORIES:
+        return default_category
+
+    return "Vegetables"
